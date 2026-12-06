@@ -94,7 +94,7 @@ func main() {
 
 	ev := events.NewEventStreamer()
 
-	// Initialize Handler intance
+	// Initialize Handler instance
 	handler := nighthawk.New(cfg, log, kubeconfigHandler, ev)
 	handler = adapter.AddLogger(log, handler)
 
@@ -173,7 +173,7 @@ func registerWorkloads(port string, log logger.Handler) {
 	gm := build.DefaultGenerationMethod
 	// Prechecking to skip comp gen
 	if os.Getenv("FORCE_DYNAMIC_REG") != "true" && adapter.AvailableVersions[version] {
-		log.Info("Components available statically for version ", version, ". Skipping dynamic component registeration")
+		log.Info("Components available statically for version ", version, ". Skipping dynamic component registration")
 		return
 	}
 	//If a URL is passed from env variable, it will be used for component generation with default method being "using manifests"

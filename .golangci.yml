@@ -20,6 +20,7 @@ linters:
     misspell:
       locale: US
     revive:
+      enable-default-rules: true
       rules:
         # golint, which revive replaces, did not have this check.
         - name: unused-parameter

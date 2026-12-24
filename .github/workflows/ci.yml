@@ -16,15 +16,15 @@ jobs:
     name: golangci-lint
     runs-on: ubuntu-22.04
     steps:
+      - uses: actions/checkout@v6
       - uses: actions/setup-go@v6
         with:
           go-version-file: go.mod
-      - uses: actions/checkout@v6
       - name: golangci-lint
         uses: golangci/golangci-lint-action@v9
         with:
           # Required: the version of golangci-lint is required and must be specified without patch version: we always use the latest patch version.
-          version: latest
+          version: v2.16
           args: --timeout=5m
   tests:
     #  needs: [lint, error_check, static_check, vet, sec_check]
